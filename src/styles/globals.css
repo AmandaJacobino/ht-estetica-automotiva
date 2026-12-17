@@ -643,6 +643,16 @@ blockquote {
   background: var(--red-bright);
 }
 
+@media (max-width: 359px) {
+  .markers button {
+    width: 32px;
+  }
+
+  .markers button::before {
+    width: 24px;
+  }
+}
+
 /* ---------- Work steps ---------- */
 
 .steps {
