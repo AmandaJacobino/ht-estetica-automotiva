@@ -33,11 +33,10 @@ function Shot({ src, stage, title }: { src?: string; stage: 'Antes' | 'Depois'; 
 }
 
 export function BeforeAfter() {
-  const [{ index, moves }, setState] = useState({ index: 0, moves: 0 });
+  const [index, setIndex] = useState(0);
   const startX = useRef<number | null>(null);
 
-  const show = (next: number) =>
-    setState((state) => ({ index: (next + EXAMPLES.length) % EXAMPLES.length, moves: state.moves + 1 }));
+  const show = (next: number) => setIndex((next + EXAMPLES.length) % EXAMPLES.length);
 
   const onPointerDown = (event: PointerEvent) => {
     startX.current = event.clientX;
@@ -72,7 +71,6 @@ export function BeforeAfter() {
               </article>
             ))}
           </div>
-          {moves > 0 && <span key={moves} className="sweep" aria-hidden="true" />}
         </div>
         <p className="sr-only" aria-live="polite">
           Exemplo {index + 1} de {EXAMPLES.length}
