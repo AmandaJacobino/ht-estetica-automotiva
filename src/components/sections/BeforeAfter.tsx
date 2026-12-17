@@ -50,10 +50,7 @@ export function BeforeAfter() {
 
   return (
     <section className="section" id="antes">
-      <SectionHead
-        title="Antes e depois"
-        intro="Faróis amarelados e foscos voltam a ficar transparentes. Compare o mesmo carro antes e depois do serviço."
-      />
+      <SectionHead title="Antes e depois" />
       <div className="carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de antes e depois">
         {/* Swiping is a pointer shortcut; the buttons below do the same for keyboard users */}
         <div className="viewport" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (startX.current = null)}>
