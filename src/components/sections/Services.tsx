@@ -1,73 +1,50 @@
-import { Ico } from '../ui/Icons';
-import { BeforeAfter } from './BeforeAfter';
-import { SectionHeader } from '../ui/SectionHeader';
+import { SectionHead } from '../ui/SectionHead';
+import { ServiceArt, type ArtKind } from '../ui/ServiceArt';
 
-interface ServiceItem {
-  number: string;
-  icon: React.ReactNode;
-  title: string;
+interface Service {
+  kind: ArtKind;
+  name: string;
   description: string;
-  anchorId?: string;
 }
 
-const SERVICE_ITEMS: ServiceItem[] = [
-  {
-    number: '01',
-    icon: <Ico.Wrench />,
-    title: 'Correção de Riscos',
-    description: 'Elimina arranhões, manchas e imperfeições profundas usando técnicas de corte profissional.',
-  },
-  {
-    number: '02',
-    icon: <Ico.Sparkle />,
-    title: 'Aplicação de Polimento',
-    description: 'Refinamento da superfície para restaurar o brilho original e uniformizar a pintura.',
-    anchorId: 'polimento',
-  },
-  {
-    number: '03',
-    icon: <Ico.Shield />,
-    title: 'Proteção e Selagem',
-    description: 'Camada protetora contra raios UV, chuva ácida e poluentes atmosféricos.',
-    anchorId: 'protecao',
-  },
-  {
-    number: '04',
-    icon: <Ico.Car />,
-    title: 'Resultado Final',
-    description: 'Brilho profundo e duradouro com proteção garantida por meses.',
-  },
+/** Polishing and dent repair are featured in the first row */
+const FEATURED: Service[] = [
+  { kind: 'polishing', name: 'Polimento', description: 'Remove riscos e manchas, refina a superfície e devolve o brilho original da pintura.' },
+  { kind: 'dent', name: 'Martelinho de ouro', description: 'Desfaz pequenos amassados na lataria e preserva a pintura original.' },
 ];
 
-/**
- * Services section — our 4-step process pillars + before/after slider.
- * In the original this was `function Pillars()`.
- */
+const OTHERS: Service[] = [
+  { kind: 'headlight', name: 'Restauração de faróis', description: 'Tira o amarelado e o fosco da lente para o farol voltar a ficar transparente.' },
+  { kind: 'full-wash', name: 'Lavagem completa', description: 'Interior profundo, descontaminação externa, enceramento da lataria e plásticos revitalizados.' },
+  { kind: 'basic-wash', name: 'Lavagem simples', description: 'Aspiração e higienização interna, lavagem externa com shampoo neutro e pretinho nos pneus.' },
+];
+
+function Cards({ services }: { services: Service[] }) {
+  return (
+    <ul className="cards">
+      {services.map((service) => (
+        <li key={service.kind} className={`card card-${service.kind}`}>
+          <a href="#contato">
+            <ServiceArt kind={service.kind} />
+            <span className="card-name">{service.name}</span>
+            <span className="j card-text">{service.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Services() {
   return (
-    <section className="section" id="processo">
-      <div className="container">
-        <SectionHeader
-          eyebrow="Nosso processo"
-          align="left"
-          className="services-intro"
-          title={<>Não se trata apenas de limpar,<br />mas de <span className="o">restaurar e proteger</span>.</>}
-          subtitle="Utilizamos produtos e técnicas de ponta para um resultado superior e duradouro. Cada etapa é executada com atenção e paciência."
-        />
-
-        <div className="services stagger reveal">
-          {SERVICE_ITEMS.map((it) => (
-            <div className="svc" key={it.number} id={it.anchorId}>
-              <div className="svc-num">// {it.number}</div>
-              <div className="svc-ico">{it.icon}</div>
-              <h3>{it.title}</h3>
-              <p>{it.description}</p>
-              <div className="svc-line" />
-            </div>
-          ))}
-        </div>
-
-        <BeforeAfter />
+    <section className="section" id="servicos">
+      <SectionHead
+        title="Serviços"
+        intro="O polimento é a nossa especialidade. Os outros serviços completam o cuidado por dentro e por fora. Escolha o que o seu carro precisa e peça o orçamento."
+      />
+      <div className="card-rows">
+        <Cards services={FEATURED} />
+        <Cards services={OTHERS} />
       </div>
     </section>
   );

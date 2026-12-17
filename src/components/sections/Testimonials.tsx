@@ -1,51 +1,45 @@
-import { Ico } from '../ui/Icons';
-import { SectionHeader } from '../ui/SectionHeader';
+import { useState } from 'react';
+import { Chevron } from '../ui/Chevron';
+import { SectionHead } from '../ui/SectionHead';
 
-interface Testimonial {
-  name: string;
-  role: string;
-  text: string;
-}
-
-const TESTIMONIALS: Testimonial[] = [
-  { name: 'Carlos M.',  role: 'Volkswagen Jetta',   text: 'Trabalho impecável! Meu carro parece ter saído da concessionária. Recomendo demais!' },
-  { name: 'Maria G.',   role: 'Honda Civic',         text: 'Adorei o resultado final do meu carro. Atendimento excelente e muito atencioso.' },
-  { name: 'Arthur B.',  role: 'Toyota Corolla',      text: 'O Henrique ressuscitou o brilho do meu carro, que trabalho incrível!' },
-  { name: 'Bia H.',     role: 'Jeep Compass',        text: 'Adorei o resultado do meu carro, com certeza vou contratá-lo novamente!' },
-  { name: 'Rafael P.',  role: 'Chevrolet Onix',      text: 'Profissionalismo do começo ao fim. A cor do meu preto voltou a ser preta de verdade.' },
-  { name: 'Lívia S.',   role: 'Hyundai HB20',        text: 'Melhor custo-benefício da região. Super atencioso e pontual. Sumiram os riscos!' },
+const TESTIMONIALS = [
+  { name: 'Carlos M.', car: 'Volkswagen Jetta', text: 'Trabalho impecável! Meu carro parece ter saído da concessionária. Recomendo demais!' },
+  { name: 'Maria G.', car: 'Honda Civic', text: 'Adorei o resultado final do meu carro. Atendimento excelente e muito atencioso.' },
+  { name: 'Arthur B.', car: 'Toyota Corolla', text: 'O Henrique ressuscitou o brilho do meu carro, que trabalho incrível!' },
+  { name: 'Bia H.', car: 'Jeep Compass', text: 'Adorei o resultado do meu carro, com certeza vou contratá-lo novamente!' },
+  { name: 'Rafael P.', car: 'Chevrolet Onix', text: 'Profissionalismo do começo ao fim. A cor do meu preto voltou a ser preta de verdade.' },
+  { name: 'Lívia S.', car: 'Hyundai HB20', text: 'Melhor custo-benefício da região. Super atencioso e pontual. Sumiram os riscos!' },
 ];
 
-/** Testimonials section — client review cards */
+/** One testimonial at a time */
 export function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const testimonial = TESTIMONIALS[index]!;
+  const step = (distance: number) => setIndex((i) => (i + distance + TESTIMONIALS.length) % TESTIMONIALS.length);
+
   return (
     <section className="section" id="depoimentos">
-      <div className="container">
-        <SectionHeader
-          eyebrow="Depoimentos"
-          title={<>O que nossos <span className="o">clientes dizem</span></>}
-          subtitle="Avaliações reais de quem já confiou o carro com a gente."
-        />
-
-        <div className="testis reveal">
-          {TESTIMONIALS.map((t) => (
-            <div className="testi" key={t.name}>
-              <div className="testi-quote">"</div>
-              <div className="testi-stars" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, j) => (
-                  <Ico.Star key={j} />
-                ))}
-              </div>
-              <p>"{t.text}"</p>
-              <div className="testi-who">
-                <div className="testi-av">{t.name[0]}</div>
-                <div>
-                  <div className="testi-name">{t.name}</div>
-                  <div className="testi-role">{t.role}</div>
-                </div>
-              </div>
-            </div>
-          ))}
+      <SectionHead title="Depoimentos" />
+      <div className="quote">
+        <figure aria-live="polite">
+          <blockquote className="j">{testimonial.text}</blockquote>
+          <figcaption>
+            <strong>{testimonial.name}</strong>
+            {testimonial.car}
+          </figcaption>
+        </figure>
+        <div className="controls">
+          <span className="count">
+            {index + 1} de {TESTIMONIALS.length}
+          </span>
+          <div className="pair">
+            <button type="button" className="round round-line" aria-label="Depoimento anterior" onClick={() => step(-1)}>
+              <Chevron direction="previous" />
+            </button>
+            <button type="button" className="round round-line" aria-label="Próximo depoimento" onClick={() => step(1)}>
+              <Chevron direction="next" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

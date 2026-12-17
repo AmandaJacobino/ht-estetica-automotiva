@@ -1,39 +1,32 @@
-import { Nav } from './components/layout/Nav';
 import { Footer } from './components/layout/Footer';
+import { SectionMenu } from './components/layout/SectionMenu';
+import { About } from './components/sections/About';
+import { BeforeAfter } from './components/sections/BeforeAfter';
+import { Contact } from './components/sections/Contact';
+import { Faq } from './components/sections/Faq';
 import { Hero } from './components/sections/Hero';
 import { Services } from './components/sections/Services';
-import { About } from './components/sections/About';
-import { Packages } from './components/sections/Packages';
 import { Testimonials } from './components/sections/Testimonials';
-import { Faq } from './components/sections/Faq';
-import { Contact } from './components/sections/Contact';
-import { Atmosphere } from './components/ui/Atmosphere';
-import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
-import { useScrollReveal } from './hooks/useScrollReveal';
+import { WorkSteps } from './components/sections/WorkSteps';
 
 function App() {
-  useScrollReveal();
-
   return (
     <>
       <a href="#main-content" className="skip-link">
         Pular para o conteúdo
       </a>
-      <Atmosphere />
-      <div className="wrap">
-        <Nav />
-        <main id="main-content">
-          <Hero />
-          <Services />
-          <About />
-          <Packages />
-          <Testimonials />
-          <Faq />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-      <FloatingWhatsApp />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Services />
+        <BeforeAfter />
+        <WorkSteps />
+        <About />
+        <Testimonials />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <SectionMenu />
     </>
   );
 }

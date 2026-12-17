@@ -23,16 +23,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="container" style={{ padding: '4rem 1.5rem', textAlign: 'center' }} role="alert">
-          <h1 className="title-font" style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>
-            Algo deu errado
-          </h1>
-          <p style={{ color: 'var(--fg-dim)', marginBottom: '1.5rem', maxWidth: '28rem', marginInline: 'auto' }}>
-            Não foi possível carregar a página. Tente recarregar ou volte em alguns instantes.
+        <div className="section" role="alert">
+          <h1 className="title">Algo deu errado</h1>
+          <p>Não foi possível carregar a página. Tente recarregar ou volte em alguns instantes.</p>
+          <p>
+            <button type="button" className="button" onClick={() => window.location.reload()}>
+              Recarregar página
+            </button>
           </p>
-          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
-            Recarregar página
-          </button>
         </div>
       );
     }

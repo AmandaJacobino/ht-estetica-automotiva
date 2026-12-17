@@ -1,68 +1,85 @@
-import { Ico } from '../ui/Icons';
-import { waLink } from '../../lib/whatsapp';
+import { useRef, useState } from 'react';
 
-/** About section — Henrique's story, certification card and CTAs */
+interface Certificate {
+  tab: string;
+  /** Missing while the owner has not sent the file */
+  image?: { src: string; alt: string; course: string; summary: string };
+}
+
+const CERTIFICATES: Certificate[] = [{ tab: 'Martelinho de ouro' }, { tab: 'Segundo certificado' }];
+
 export function About() {
+  const [selected, setSelected] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { image } = CERTIFICATES[selected]!;
+
   return (
-    <section className="section pt-0" id="sobre">
-      <div className="container">
-        <div className="about">
-          {/* Left — media */}
-          <div className="reveal">
-            <div className="about-media">
-              <div className="about-frame">
-                <div className="about-person">
-                  <div className="text-center">
-                    <div className="about-avatar title-font">HT</div>
-                  </div>
-                </div>
-              </div>
-              <div className="cert-card">
-                <div className="cert-img-wrapper" aria-hidden="true" />
-                <div className="cert-label">Certificado Profissional</div>
-              </div>
-            </div>
+    <section className="about" id="sobre">
+      <div className="portrait">
+        <div className="portrait-back" aria-hidden="true" />
+        <div className="portrait-photo placeholder">Foto do Henrique</div>
+      </div>
+
+      <div className="about-body">
+        <h2>
+          Prazer,
+          <br />
+          Henrique.
+        </h2>
+        <p className="j about-text">
+          Criei a HT Estética porque gosto de carro e de trabalho bem feito. O seu guarda as suas conquistas, e é com
+          esse cuidado que eu trato cada pintura.
+        </p>
+        <p className="j about-text">
+          Sou novo no mercado. O que eu ofereço é atenção a cada detalhe e honestidade sobre o que dá para resolver.
+        </p>
+
+        <div className="certificates">
+          <div className="tabs" role="group" aria-label="Certificados">
+            {CERTIFICATES.map((certificate, i) => (
+              <button
+                key={certificate.tab}
+                type="button"
+                className={i === 0 ? 'tab tab-gold' : 'tab'}
+                aria-pressed={i === selected}
+                onClick={() => setSelected(i)}
+              >
+                {certificate.tab}
+              </button>
+            ))}
           </div>
 
-          {/* Right — text */}
-          <div className="reveal">
-            <div className="sec-eyebrow">Quem está por trás</div>
-            <h2 className="sec-title title-font">
-              Mais do que polir, é <span className="o">restaurar a história</span>.
-            </h2>
-            <div className="about-text">
-              <p>
-                Meu nome é <b>Henrique</b>, eu fundei este serviço movido por uma paixão genuína por
-                automóveis e um respeito profundo pelo trabalho bem feito.
+          {image ? (
+            <>
+              <button type="button" className="certificate-frame" aria-label={`Ampliar: ${image.alt}`} onClick={() => dialog.current?.showModal()}>
+                <img src={image.src} alt={image.alt} width="1152" height="864" loading="lazy" />
+              </button>
+              <p className="j certificate-text">
+                <strong>{image.course}</strong> {image.summary}
               </p>
-              <p>
-                O seu veículo é muito mais que um meio de transporte —{' '}
-                <b>ele é testemunha das suas conquistas</b>. Por isso, meu compromisso não é
-                simplesmente em polir, mas honrar essa história com o cuidado que ela merece.
-              </p>
-              <p>
-                Mesmo sendo novo no mercado, trago algo que vale mais que anos de experiência:{' '}
-                <span className="hi"> dedicação minuciosa</span> e{' '}
-                <span className="hi">honestidade total</span> com cada cliente.
-              </p>
+              <dialog ref={dialog} className="lightbox" aria-label="Certificado ampliado">
+                <div className="lightbox-scroll">
+                  <img src={image.src} alt={image.alt} width="1152" height="864" loading="lazy" />
+                </div>
+                <p className="lightbox-hint">Arraste para o lado para ler tudo</p>
+                <form method="dialog">
+                  <button type="submit" className="button">
+                    Fechar
+                  </button>
+                </form>
+              </dialog>
+            </>
+          ) : (
+            <div className="certificate-frame">
+              <div className="placeholder">Foto do certificado</div>
             </div>
-            <div className="about-quote">
-              Aqui, o seu carro não é "mais um". Ele é o mais importante.
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                className="btn btn-primary"
-                href={waLink('Olá Henrique, quero solicitar um orçamento.')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Ico.Whats size={16} /> Solicitar orçamento
-              </a>
-              <a className="btn btn-ghost" href="#servicos">
-                Ver serviços <Ico.Arrow size={16} />
-              </a>
-            </div>
-          </div>
+          )}
+        </div>
+
+        <div className="actions">
+          <a className="button" href="#contato">
+            Falar com o Henrique
+          </a>
         </div>
       </div>
     </section>

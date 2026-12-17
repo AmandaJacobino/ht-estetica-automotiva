@@ -1,145 +1,96 @@
-import { useState } from 'react';
-import { useBeforeAfter } from '../../hooks/useBeforeAfter';
+import { useRef, useState, type PointerEvent } from 'react';
+import { Chevron } from '../ui/Chevron';
+import { SectionHead } from '../ui/SectionHead';
 
-interface Slide {
-  label: string;
-  before: string;
-  after: string;
-  car: string;
-  beforeSrc?: string;
-  afterSrc?: string;
+interface Example {
+  title: string;
+  caption: string;
+  /** Missing while the owner has not sent the photos */
+  before?: string;
+  after?: string;
 }
 
-const BA_SLIDES: Slide[] = [
-  {
-    label: 'Revitalização de faróis',
-    before: 'AMARELADO',
-    after: 'NOVO',
-    car: 'Farol — antes e depois',
-    beforeSrc: '/assets/images/farol-1-after.jpg',
-    afterSrc: '/assets/images/farol-1-before.jpg',
-  },
-  {
-    label: 'Revitalização de faróis',
-    before: 'OPACO',
-    after: 'CRISTALINO',
-    car: 'Farol — antes e depois',
-    beforeSrc: '/assets/images/farol-2-after.jpeg',
-    afterSrc: '/assets/images/farol-2-before.jpeg',
-  },
+const EXAMPLES: Example[] = [
+  { title: 'Restauração de faróis', caption: 'Lente amarelada recuperada', before: '/assets/images/farol-1-before.jpg', after: '/assets/images/farol-1-after.jpg' },
+  { title: 'Restauração de faróis', caption: 'Lente fosca recuperada', before: '/assets/images/farol-2-before.jpeg', after: '/assets/images/farol-2-after.jpeg' },
+  { title: 'Próximo exemplo', caption: 'Espaço para novas fotos' },
+  { title: 'Próximo exemplo', caption: 'Espaço para novas fotos' },
 ];
 
-/** Draggable before/after comparison slider with slide carousel */
-export function BeforeAfter() {
-  const [idx, setIdx] = useState(0);
-  const { pos, ref, handleDragStart } = useBeforeAfter(50);
-  const total = BA_SLIDES.length;
-  const cur = BA_SLIDES[idx % total]!;
+const SWIPE_PX = 40;
 
-  const goTo = (i: number) => setIdx(i);
-  const goPrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIdx((i) => (i - 1 + total) % total);
+function Shot({ src, stage, title }: { src?: string; stage: 'Antes' | 'Depois'; title: string }) {
+  return (
+    <figure className={`shot shot-${stage === 'Antes' ? 'before' : 'after'}`}>
+      {src ? (
+        <img src={src} alt={`${title}, ${stage.toLowerCase()}`} draggable={false} loading="lazy" />
+      ) : (
+        <div className="placeholder">Foto do {stage.toLowerCase()}</div>
+      )}
+      <figcaption>{stage}</figcaption>
+    </figure>
+  );
+}
+
+export function BeforeAfter() {
+  const [{ index, moves }, setState] = useState({ index: 0, moves: 0 });
+  const startX = useRef<number | null>(null);
+
+  const show = (next: number) =>
+    setState((state) => ({ index: (next + EXAMPLES.length) % EXAMPLES.length, moves: state.moves + 1 }));
+
+  const onPointerDown = (event: PointerEvent) => {
+    startX.current = event.clientX;
   };
-  const goNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIdx((i) => (i + 1) % total);
+  const onPointerUp = (event: PointerEvent) => {
+    if (startX.current === null) return;
+    const distance = event.clientX - startX.current;
+    startX.current = null;
+    if (Math.abs(distance) > SWIPE_PX) show(index + (distance < 0 ? 1 : -1));
   };
 
   return (
-    <div className="reveal mt-20">
-      {/* Divider row */}
-      <div className="divider flex items-center gap-4">
-        <span>ANTES × DEPOIS / Arraste para comparar</span>
-        <span className="flex-1 h-px" style={{ background: 'linear-gradient(90deg,var(--line),transparent)' }} />
-        <span className="ba-index">
-          {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
+    <section className="section" id="antes">
+      <SectionHead
+        title="Antes e depois"
+        intro="Faróis amarelados e foscos voltam a ficar transparentes. Compare o mesmo carro antes e depois do serviço."
+      />
+      <div className="carousel" role="group" aria-roledescription="carrossel" aria-label="Exemplos de antes e depois">
+        {/* Swiping is a pointer shortcut; the buttons below do the same for keyboard users */}
+        <div className="viewport" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (startX.current = null)}>
+          <div className="track" style={{ transform: `translateX(${-100 * index}%)` }}>
+            {EXAMPLES.map((example, i) => (
+              <article key={i} className="slide" aria-label={`Exemplo ${i + 1} de ${EXAMPLES.length}`} aria-hidden={i !== index}>
+                <div className="shots">
+                  <Shot src={example.before} stage="Antes" title={example.title} />
+                  <Shot src={example.after} stage="Depois" title={example.title} />
+                </div>
+                <div className="slide-caption">
+                  <h3>{example.title}</h3>
+                  <p>{example.caption}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          {moves > 0 && <span key={moves} className="sweep" aria-hidden="true" />}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          Exemplo {index + 1} de {EXAMPLES.length}
+        </p>
+        <div className="controls">
+          <button type="button" className="round round-light" aria-label="Exemplo anterior" onClick={() => show(index - 1)}>
+            <Chevron direction="previous" />
+          </button>
+          <div className="markers">
+            {EXAMPLES.map((_, i) => (
+              <button key={i} type="button" aria-label={`Ver exemplo ${i + 1}`} aria-current={i === index} onClick={() => show(i)} />
+            ))}
+          </div>
+          <button type="button" className="round round-red" aria-label="Próximo exemplo" onClick={() => show(index + 1)}>
+            <Chevron direction="next" />
+          </button>
+        </div>
       </div>
-
-      {/* Slider */}
-      <div
-        className="ba"
-        ref={ref}
-        onMouseDown={handleDragStart}
-        onTouchStart={handleDragStart}
-      >
-        {/* Before layer */}
-        <div className="ba-layer ba-before">
-          {cur.beforeSrc ? (
-            <img
-              src={cur.beforeSrc}
-              alt={`Antes — ${cur.label}`}
-              draggable={false}
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          ) : (
-            <div className="ba-shine-text">{cur.before}</div>
-          )}
-        </div>
-
-        {/* After layer */}
-        <div className="ba-layer ba-after" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
-          {cur.afterSrc ? (
-            <img
-              src={cur.afterSrc}
-              alt={`Depois — ${cur.label}`}
-              draggable={false}
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          ) : (
-            <div
-              className="ba-shine-text"
-              style={{ color: 'rgba(var(--orange-rgb), 0.2)' }}
-            >
-              {cur.after}
-            </div>
-          )}
-        </div>
-
-        {/* Labels */}
-        <div className="ba-label ba-before-lbl">Antes</div>
-        <div className="ba-label ba-after-lbl">Depois</div>
-
-        {/* Caption */}
-        <div className="ba-caption">
-          <div className="ba-cap-title title-font">{cur.label}</div>
-          <div className="ba-cap-sub">{cur.car}</div>
-        </div>
-
-        {/* Handle */}
-        <div className="ba-handle" style={{ left: `${pos}%` }} />
-        <div className="ba-knob" style={{ left: `${pos}%` }}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-            <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
-          </svg>
-        </div>
-
-        {/* Navigation arrows */}
-        <button type="button" className="ba-nav prev" onClick={goPrev} aria-label="Anterior">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
-        </button>
-        <button type="button" className="ba-nav next" onClick={goNext} aria-label="Próximo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
-        </button>
-      </div>
-
-      {/* Dot navigation */}
-      <div className="ba-dots">
-        {BA_SLIDES.map((_, i) => (
-          <button
-            type="button"
-            key={i}
-            className={`ba-dot ${i === idx ? 'on' : ''}`}
-            onClick={() => goTo(i)}
-            aria-label={`Ir para foto ${i + 1}`}
-          />
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }
