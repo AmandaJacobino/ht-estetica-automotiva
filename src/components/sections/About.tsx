@@ -6,7 +6,18 @@ interface Certificate {
   image?: { src: string; alt: string; course: string; summary: string };
 }
 
-const CERTIFICATES: Certificate[] = [{ tab: 'Martelinho de ouro' }, { tab: 'Segundo certificado' }];
+const CERTIFICATES: Certificate[] = [
+  {
+    tab: 'Martelinho de ouro',
+    image: {
+      src: '/assets/images/certificate-dent-repair.jpg',
+      alt: 'Certificado do Curso Completo de Martelinho de Ouro, da R-Line, em nome de Henrique',
+      course: 'Curso Completo de Martelinho de Ouro, R-Line.',
+      summary: 'Remoção de amassados grandes e pequenos e análise de riscos e danos na pintura.',
+    },
+  },
+  { tab: 'Segundo certificado' },
+];
 
 export function About() {
   const [selected, setSelected] = useState(0);
