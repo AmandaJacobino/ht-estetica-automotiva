@@ -933,7 +933,6 @@ button.certificate-frame {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-height: 300px;
 }
 
 .quote blockquote {
