@@ -1,88 +1,49 @@
-import { Ico } from '../ui/Icons';
+import { EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_LABEL } from '../../lib/contact';
 import { waLink } from '../../lib/whatsapp';
-import { SectionHeader } from '../ui/SectionHeader';
 
-/** Contact section — direct contact channels card */
+const CHANNELS = [
+  { label: 'WhatsApp', value: PHONE_LABEL, href: waLink() },
+  { label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM_URL },
+  { label: 'E-mail', value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: 'Atendimento', value: 'A domicílio, em Sorocaba e região' },
+  { label: 'Horário', value: 'Segunda a sábado, das 8h às 18h' },
+];
+
 export function Contact() {
   return (
-    <section className="section pb-20" id="contato">
-      <div className="container">
-        <SectionHeader
-          eyebrow="Contato"
-          title={<>Pronto para um <span className="o">brilho</span><br />que vem até você?</>}
-          subtitle="Atendimento a domicílio em Sorocaba e região. Resposta em minutos no WhatsApp."
-        />
-
-        <div className="contact-single">
-          <div className="contact-card reveal">
-            <div className="divider">CANAIS DIRETOS</div>
-
-            {/* WhatsApp row */}
-            <a className="contact-row" href={waLink()} target="_blank" rel="noopener noreferrer">
-              <div className="contact-ico wa"><Ico.Whats /></div>
-              <div className="flex-1">
-                <div className="contact-lbl">WhatsApp</div>
-                <div className="contact-val">(15) 99786-1991</div>
-              </div>
-              <Ico.Arrow size={18} style={{ color: 'var(--fg-mute)' }} />
-            </a>
-
-            {/* Email row */}
-            <a className="contact-row" href="mailto:tedescohenrique@hotmail.com">
-              <div className="contact-ico em"><Ico.Mail /></div>
-              <div className="flex-1">
-                <div className="contact-lbl">E-mail</div>
-                <div className="contact-val">tedescohenrique@hotmail.com</div>
-              </div>
-              <Ico.Arrow size={18} style={{ color: 'var(--fg-mute)' }} />
-            </a>
-
-            {/* Instagram row */}
-            <a
-              className="contact-row"
-              href="https://www.instagram.com/ht.esteticaautomotiva"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="contact-ico ig"><Ico.Insta /></div>
-              <div className="flex-1">
-                <div className="contact-lbl">Instagram</div>
-                <div className="contact-val">@ht.esteticaautomotiva</div>
-              </div>
-              <Ico.Arrow size={18} style={{ color: 'var(--fg-mute)' }} />
-            </a>
-
-            {/* Location row */}
-            <div className="contact-row">
-              <div className="contact-ico loc"><Ico.Pin /></div>
-              <div className="flex-1">
-                <div className="contact-lbl">Atendimento</div>
-                <div className="contact-val">Sorocaba e região · a domicílio</div>
-              </div>
-            </div>
-
-            {/* Hours row */}
-            <div className="contact-row">
-              <div className="contact-ico loc"><Ico.Clock /></div>
-              <div className="flex-1">
-                <div className="contact-lbl">Horário</div>
-                <div className="contact-val">Seg — Sáb · 08h às 18h</div>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <a
-                className="btn btn-whats w-full justify-center"
-                href={waLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Ico.Whats size={18} /> Chamar no WhatsApp agora
-              </a>
-            </div>
-          </div>
+    <section id="contato">
+      <div className="contact-hero">
+        <div className="contact-inner">
+          <h2>
+            Vamos cuidar
+            <br />
+            do seu carro?
+          </h2>
+          <p className="j">
+            Me chame no WhatsApp com o modelo do carro e o que você precisa. Eu vou até você, em Sorocaba e região.
+          </p>
+          <a className="button button-white" href={waLink()} target="_blank" rel="noopener noreferrer">
+            Chamar no WhatsApp
+          </a>
         </div>
       </div>
+
+      <dl className="channels">
+        {CHANNELS.map((channel) => (
+          <div key={channel.label}>
+            <dt>{channel.label}</dt>
+            <dd>
+              {channel.href ? (
+                <a className="link" href={channel.href} {...(channel.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+                  {channel.value}
+                </a>
+              ) : (
+                channel.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

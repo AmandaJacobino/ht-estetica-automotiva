@@ -1,7 +1,3 @@
-import { useState } from 'react';
-import { Ico } from '../ui/Icons';
-import { SectionHeader } from '../ui/SectionHeader';
-
 interface FaqItem {
   question: string;
   answer: string;
@@ -34,57 +30,26 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-/** FAQ section — accessible accordion */
+/** Native exclusive accordion: elements sharing a name open one at a time */
 export function Faq() {
   return (
-    <section className="section" id="faq">
-      <div className="container">
-        <SectionHeader
-          eyebrow="Perguntas"
-          title={<><span className="o">Dúvidas</span> Frequentes</>}
-          subtitle="Tire suas principais dúvidas antes mesmo de pedir orçamento."
-        />
-
-        <div className="faq reveal">
-          {FAQ_ITEMS.map((it, i) => (
-            <FaqCard key={it.question} it={it} index={i} />
-          ))}
-        </div>
+    <section className="section faq" id="faq">
+      <h2 className="title">Dúvidas frequentes</h2>
+      <div className="faq-list">
+        {FAQ_ITEMS.map((item, i) => (
+          // The open attribute only sets the initial state
+          <details key={item.question} name="faq" open={i === 0 ? true : undefined}>
+            <summary>
+              {item.question}
+              <svg width="18" height="18" viewBox="0 0 18 18" stroke="#FF3131" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 9h14" />
+                <path className="faq-vertical" d="M9 2v14" />
+              </svg>
+            </summary>
+            <p className="j">{item.answer}</p>
+          </details>
+        ))}
       </div>
     </section>
-  );
-}
-
-function FaqCard({ it, index }: { it: FaqItem; index: number }) {
-  const [open, setOpen] = useState(false);
-  const answerId = `faq-answer-${index}`;
-  const triggerId = `faq-trigger-${index}`;
-
-  return (
-    <div className={`faq-item ${open ? 'open' : ''}`}>
-      <button
-        type="button"
-        id={triggerId}
-        className="faq-q"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={answerId}
-      >
-        <span>{it.question}</span>
-        <span className="faq-plus" aria-hidden="true">
-          <Ico.Plus />
-        </span>
-      </button>
-      <div
-        id={answerId}
-        className="faq-a-wrapper"
-        role="region"
-        aria-labelledby={triggerId}
-      >
-        <div className="faq-a-content">
-          <div className="faq-a">{it.answer}</div>
-        </div>
-      </div>
-    </div>
   );
 }
