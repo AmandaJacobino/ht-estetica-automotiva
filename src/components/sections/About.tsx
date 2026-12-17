@@ -16,7 +16,15 @@ const CERTIFICATES: Certificate[] = [
       summary: 'Remoção de amassados grandes e pequenos e análise de riscos e danos na pintura.',
     },
   },
-  { tab: 'Segundo certificado' },
+  {
+    tab: 'Polimento técnico',
+    image: {
+      src: '/assets/images/certificate-polishing.jpg',
+      alt: 'Certificado do curso Polimento Técnico (Carro e Moto), da Fullpower Pro, em nome de Henrique',
+      course: 'Polimento Técnico (Carro e Moto), Fullpower Pro.',
+      summary: 'Carga horária de 16 horas, concluído em agosto de 2024.',
+    },
+  },
 ];
 
 export function About() {
