@@ -38,10 +38,7 @@ function Cards({ services }: { services: Service[] }) {
 export function Services() {
   return (
     <section className="section" id="servicos">
-      <SectionHead
-        title="Serviços"
-        intro="O polimento é a nossa especialidade. Os outros serviços completam o cuidado por dentro e por fora. Escolha o que o seu carro precisa e peça o orçamento."
-      />
+      <SectionHead title="Serviços" />
       <div className="card-rows">
         <Cards services={FEATURED} />
         <Cards services={OTHERS} />
