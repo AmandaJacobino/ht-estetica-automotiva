@@ -44,7 +44,7 @@ Rules: running text is justified (class `j`), brand color is red (`--red`), gold
 - No environment variables in current setup
 - Build output: `dist/` directory
 - **Pending before launch**: replace `og-image.png`, `favicon.svg`, `favicon.ico` placeholders in `index.html` with real assets; update canonical URL if domain changes
-- **Email**: `tedescohenrique@hotmail.com` in Contact.tsx/Footer.tsx should be replaced with a dedicated business address before launch
+- **Email**: `tedescohenrique@hotmail.com` in `src/lib/contact.ts` should be replaced with a dedicated business address before launch
 
 ## Key Files to Understand First
 

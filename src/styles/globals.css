@@ -425,7 +425,7 @@ blockquote {
 }
 
 .card-polishing .card-name {
-  font-size: clamp(32px, 10vw, 39px);
+  font-size: clamp(28px, 9.2vw, 39px);
 }
 
 .card-text {
@@ -1312,7 +1312,7 @@ button.certificate-frame {
   }
 
   .faq .title {
-    font-size: clamp(56px, 5.3vw, 76px);
+    font-size: clamp(44px, 5.3vw, 76px);
   }
 
   .faq summary {
