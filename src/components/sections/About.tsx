@@ -36,7 +36,7 @@ export function About() {
     <section className="about" id="sobre">
       <div className="portrait">
         <div className="portrait-back" aria-hidden="true" />
-        <div className="portrait-photo placeholder">Foto do Henrique</div>
+        <img className="portrait-photo" src="/assets/images/henrique.jpg" alt="Henrique, dono da HT Estética Automotiva" loading="lazy" />
       </div>
 
       <div className="about-body">

@@ -748,6 +748,10 @@ blockquote {
 
 .portrait-photo {
   bottom: 18px;
+  width: 100%;
+  height: calc(100% - 18px);
+  object-fit: cover;
+  object-position: 50% 15%;
 }
 
 @supports (animation-timeline: view()) {
