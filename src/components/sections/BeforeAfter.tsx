@@ -16,16 +16,16 @@ const BA_SLIDES: Slide[] = [
     before: 'AMARELADO',
     after: 'NOVO',
     car: 'Farol — antes e depois',
-    beforeSrc: '/assets/images/before-farol-1.jpg',
-    afterSrc: '/assets/images/after-farol-1.jpg',
+    beforeSrc: '/assets/images/farol-1-after.jpg',
+    afterSrc: '/assets/images/farol-1-before.jpg',
   },
   {
     label: 'Revitalização de faróis',
     before: 'OPACO',
     after: 'CRISTALINO',
     car: 'Farol — antes e depois',
-    beforeSrc: '/assets/images/before-farol-2.jpeg',
-    afterSrc: '/assets/images/after-farol-2.jpeg',
+    beforeSrc: '/assets/images/farol-2-after.jpeg',
+    afterSrc: '/assets/images/farol-2-before.jpeg',
   },
 ];
 
