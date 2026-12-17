@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 interface Certificate {
   tab: string;
   /** Missing while the owner has not sent the file */
-  image?: { src: string; alt: string; course: string; summary: string };
+  image?: { src: string; alt: string; course: string; summary: string; /** Show the photo without the white frame */ bare?: boolean };
 }
 
 const CERTIFICATES: Certificate[] = [
@@ -20,6 +20,7 @@ const CERTIFICATES: Certificate[] = [
     tab: 'Polimento técnico',
     image: {
       src: '/assets/images/certificate-polishing.jpg',
+      bare: true,
       alt: 'Certificado do curso Polimento Técnico (Carro e Moto), da Fullpower Pro, em nome de Henrique',
       course: 'Polimento Técnico (Carro e Moto), Fullpower Pro.',
       summary: 'Carga horária de 16 horas, concluído em agosto de 2024.',
@@ -70,7 +71,7 @@ export function About() {
 
           {image ? (
             <>
-              <button type="button" className="certificate-frame" aria-label={`Ampliar: ${image.alt}`} onClick={() => dialog.current?.showModal()}>
+              <button type="button" className={image.bare ? 'certificate-frame bare' : 'certificate-frame'} aria-label={`Ampliar: ${image.alt}`} onClick={() => dialog.current?.showModal()}>
                 <img src={image.src} alt={image.alt} width="1152" height="864" loading="lazy" />
               </button>
               <p className="j certificate-text">

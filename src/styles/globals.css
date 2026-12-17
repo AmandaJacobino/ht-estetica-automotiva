@@ -844,6 +844,16 @@ button.certificate-frame {
   cursor: zoom-in;
 }
 
+.certificate-frame.bare {
+  padding: 0;
+  background: none;
+}
+
+.certificate-frame.bare img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
 .certificate-frame img,
 .certificate-frame .placeholder {
   width: 100%;
