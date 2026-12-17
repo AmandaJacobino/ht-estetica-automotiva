@@ -331,7 +331,7 @@ blockquote {
 .hero-text {
   max-width: 440px;
   color: #dadada;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.6;
 }
 
@@ -1163,7 +1163,7 @@ button.certificate-frame {
   }
 
   .hero-text {
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .hero-slogan {
