@@ -11,10 +11,7 @@ const STEPS = [
 export function WorkSteps() {
   return (
     <section className="section" id="trabalho">
-      <SectionHead
-        title="Como trabalho"
-        intro="Não se trata apenas de limpar, mas de restaurar e proteger. Cada etapa é executada com atenção e paciência."
-      />
+      <SectionHead title="Como trabalho" />
       <ol className="steps">
         {STEPS.map((step, i) => (
           <li key={step.title}>
