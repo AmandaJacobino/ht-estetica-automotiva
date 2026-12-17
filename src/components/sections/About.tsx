@@ -47,11 +47,12 @@ export function About() {
           Henrique.
         </h2>
         <p className="j about-text">
-          Criei a HT Estética porque gosto de carro e de trabalho bem feito. O seu guarda as suas conquistas, e é com
-          esse cuidado que eu trato cada pintura.
+          Meu nome é Henrique, eu fundei este serviço movido por uma paixão genuína por automóveis e um respeito
+          profundo pelo trabalho bem feito.
         </p>
         <p className="j about-text">
-          Sou novo no mercado. O que eu ofereço é atenção a cada detalhe e honestidade sobre o que dá para resolver.
+          O seu veículo é muito mais que um meio de transporte — <b>ele é testemunha das suas conquistas</b>. Por isso,
+          meu compromisso não é simplesmente em polir, mas honrar essa história com o cuidado que ela merece.
         </p>
 
         <div className="certificates">
